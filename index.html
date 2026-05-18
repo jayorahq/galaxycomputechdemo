@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Computech | Eastern India’s Most Trusted IT Partner Since 1988</title>
+    <meta name="description" content="Galaxy Computech — 36 years of IT excellence in Eastern India. Eastern India’s only Alienware Experience Centre. Laptops, Desktops, Gaming PCs, Printers, Accessories. Visit us at Ganesh Chandra Avenue, Kolkata.">
+    <meta name="keywords" content="IT company Kolkata, laptop dealer Kolkata, Alienware Kolkata, gaming PC Eastern India, desktop computer Kolkata, HP Dell Lenovo dealer Kolkata">
+    <meta property="og:title" content="Galaxy Computech | Eastern India’s Most Trusted IT Partner Since 1988">
+    <meta property="og:description" content="Galaxy Computech — 36 years of IT excellence in Eastern India. Laptops, Desktops, Gaming PCs.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://galaxycomputech.in/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0A0A0A;
+            --primary: #0066FF;
+            --accent: #FF0000;
+            --chrome: #C0C0C0;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; cursor: none; line-height: 1.6; }
+        h1, h2, h3, h4, .orbitron { font-family: 'Orbitron', sans-serif; }
+        a, button { text-decoration: none; color: inherit; cursor: none; background: none; border: none; font-family: inherit; }
+        img { max-width: 100%; display: block; }
+        section { padding: 8rem 5%; position: relative; }
+        
+        /* Noise & Elements */
+        .noise-overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.04; background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E'); }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--primary); z-index: 10000; box-shadow: 0 0 10px var(--primary); width: 0%; }
+        #backtotop { position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; box-shadow: 0 0 20px rgba(0,102,255,0.5); }
+        #backtotop.visible { opacity: 1; pointer-events: all; }
+        
+        /* Cursor */
+        .cursor-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; position: fixed; pointer-events: none; z-index: 10001; transform: translate(-50%, -50%); transition: background 0.2s; }
+        .cursor-circle { width: 40px; height: 40px; border: 2px solid var(--primary); border-radius: 50%; position: fixed; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); transition: transform 0.2s ease-out, border-color 0.2s; will-change: transform; }
+        
+        /* Loader */
+        #loader { position: fixed; inset: 0; background: var(--bg); z-index: 10002; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease; }
+        #loader h1 { font-size: 3rem; color: var(--primary); text-transform: uppercase; letter-spacing: 5px; text-shadow: 0 0 20px rgba(0,102,255,0.5); }
+        .type-cursor { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        /* Navbar */
+        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 999; background: rgba(10,10,10,0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,102,255,0.3); transition: padding 0.3s; }
+        nav.shrink { padding: 1rem 5%; }
+        .logo { font-size: 1.5rem; color: var(--primary); font-weight: 700; text-shadow: 0 0 10px rgba(0,102,255,0.5); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-link { position: relative; font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.3s; }
+        .nav-link:hover { color: var(--primary); }
+        .nav-link:hover::after { width: 100%; }
+        .btn { padding: 0.8rem 2rem; border-radius: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; justify-content: center; transition: all 0.3s; position: relative; overflow: hidden; }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 15px rgba(0,102,255,0.4); }
+        .btn-primary:hover { box-shadow: 0 0 30px rgba(0,102,255,0.8); }
+        .btn-outline-primary { border: 1px solid var(--primary); color: var(--primary); }
+        .btn-outline-primary:hover { background: rgba(0,102,255,0.1); box-shadow: 0 0 20px rgba(0,102,255,0.3); }
+        .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 0 15px rgba(255,0,0,0.4); }
+        .btn-accent:hover { box-shadow: 0 0 30px rgba(255,0,0,0.8); }
+        
+        .hamburger { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: none; }
+
+        /* Hero Sec */
+        #hero { height: 100vh; display: flex; align-items: center; overflow: hidden; padding-top: 5rem; }
+        .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920') no-repeat center center/cover; opacity: 0.15; z-index: -2; will-change: transform; }
+        #canvas-net { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+        .hero-content { max-width: 800px; z-index: 1; }
+        .label { color: var(--chrome); letter-spacing: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+        .hero-title { font-size: 4rem; line-height: 1.1; margin-bottom: 2rem; min-height: 140px; }
+        .hero-sub { font-size: 1.2rem; color: var(--chrome); margin-bottom: 3rem; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; max-width: 600px; }
+        .hero-btns { display: flex; gap: 1.5rem; opacity: 0; transform: translateY(20px); transition: all 0.8s ease 0.3s; }
+        .scroll-down { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; color: var(--primary); font-size: 1.5rem; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); } 40% { transform: translateY(-20px) translateX(-50%); } 60% { transform: translateY(-10px) translateX(-50%); } }
+
+        /* Utils & Glass */
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 2.5rem; transition: transform 0.4s ease-out, box-shadow 0.4s ease; transform-style: preserve-3d; will-change: transform; }
+        .glass-card:hover { border-color: rgba(0,102,255,0.4); box-shadow: 0 10px 40px rgba(0,102,255,0.1); }
+        .sec-title { font-size: 3rem; margin-bottom: 1rem; text-align: center; }
+        .sec-sub { font-size: 1.1rem; color: var(--chrome); text-align: center; max-width: 700px; margin: 0 auto 4rem auto; }
+        
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem; align-items: center; }
+        
+        /* Legacy Section */
+        #legacy { text-align: center; overflow: hidden; }
+        .giant-36 { font-size: 25vw; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--primary); opacity: 0.05; z-index: -1; line-height: 1; margin: 0; }
+        .legacy-text { font-size: 1.5rem; color: var(--chrome); max-width: 800px; margin: 2rem auto; line-height: 1.8; }
+        .hr-chrome { height: 1px; width: 100px; background: var(--chrome); margin: 3rem auto; opacity: 0.3; }
+        .stats-pills { display: flex; justify-content: center; gap: 2rem; font-family: 'Orbitron', sans-serif; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+        
+        /* Counters */
+        .counter-val { font-size: 3rem; margin: 1rem 0 0.5rem; color: var(--primary); text-shadow: 0 0 10px rgba(0,102,255,0.3); }
+        .counter-label { font-size: 1rem; color: var(--chrome); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .counter-icon { font-size: 2.5rem; color: var(--white); opacity: 0.8; }
+
+        /* Carousel */
+        .carousel-wrap { position: relative; width: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 2rem; padding: 2rem 0; }
+        .carousel-wrap::before, .carousel-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 15%; z-index: 2; pointer-events: none; }
+        .carousel-wrap::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+        .carousel-wrap::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+        .track { display: flex; gap: 2rem; width: max-content; animation: scrollLeft 40s linear infinite; }
+        .track.reverse { animation: scrollRight 40s linear infinite; }
+        .carousel-wrap:hover .track { animation-play-state: paused; }
+        .client-card { width: 350px; flex-shrink: 0; display: flex; align-items: center; gap: 1.5rem; position: relative; overflow: hidden; padding: 2rem; }
+        .client-initial { position: absolute; font-size: 6rem; font-weight: 900; opacity: 0.05; right: -10px; top: -20px; font-family: 'Orbitron', sans-serif; }
+        .client-name { font-size: 1.2rem; font-weight: 600; z-index: 1; }
+        @keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes scrollRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+        /* Categoris */
+        .cat-card { padding: 0; height: 300px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; border-radius: 16px; border: 1px solid var(--glass-border); }
+        .cat-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.6s ease; opacity: 0.6; }
+        .cat-card:hover .cat-img { transform: scale(1.1); opacity: 0.8; }
+        .cat-card::after { content:''; position: absolute; inset:0; background: linear-gradient(to top, #000 0%, transparent 100%); z-index:1; }
+        .cat-content { position: relative; z-index: 2; padding: 2rem; }
+        .cat-title { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .cat-title i { opacity: 0; transform: translateX(-10px); transition: all 0.3s; color: var(--primary); }
+        .cat-card:hover .cat-title i { opacity: 1; transform: translateX(0); }
+        .cat-desc { font-size: 0.9rem; color: var(--chrome); }
+        
+        /* Products */
+        .filters { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
+        .filter-btn { padding: 0.6rem 1.5rem; border: 1px solid var(--glass-border); border-radius: 30px; color: var(--white); transition: all 0.3s; background: rgba(255,255,255,0.02); }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 15px rgba(0,102,255,0.4); }
+        .prod-card { padding: 1.5rem; display: flex; flex-direction: column; height: 100%; transition: opacity 0.4s ease, transform 0.4s ease; transform-origin: center; }
+        .prod-img-box { width: 100%; height: 200px; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden; position: relative; }
+        .prod-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .prod-card:hover .prod-img-box img { transform: scale(1.05); }
+        .badge { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); }
+        .prod-name { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+        .specs { flex-grow: 1; margin-bottom: 1.5rem; }
+        .spec-item { display: flex; align-items: center; gap: 0.8rem; font-size: 0.85rem; color: var(--chrome); margin-bottom: 0.5rem; }
+        .spec-item i { color: var(--primary); width: 15px; }
+        .prod-btn { width: 100%; border-radius: 8px; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--white); font-weight: 600; transition: all 0.3s; display: block; text-align: center; }
+        .prod-card:hover .prod-btn { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 20px rgba(0,102,255,0.4); }
+
+        /* Alienware */
+        #alienware { margin: 4rem 0; border-top: 1px solid rgba(255,0,0,0.3); border-bottom: 1px solid rgba(255,0,0,0.3); background: #050000; overflow: hidden; }
+        .aw-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920') center/cover; opacity: 0.2; mix-blend-mode: luminosity; }
+        .aurora { position: absolute; inset: 0; filter: blur(80px); opacity: 0.5; pointer-events: none; }
+        .aw-orb { position: absolute; border-radius: 50%; animation: floatOrb 15s alternate infinite ease-in-out; }
+        .orb-1 { width: 600px; height: 600px; background: rgba(255,0,0,0.4); top: -10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: rgba(0,102,255,0.3); bottom: -10%; right: -10%; animation-delay: -5s; }
+        .orb-3 { width: 700px; height: 700px; background: rgba(128,0,128,0.2); top: 30%; left: 30%; animation-delay: -10s; }
+        @keyframes floatOrb { to { transform: translate(100px, 100px) scale(1.2); } }
+        .aw-particles { position: absolute; inset: 0; background-image: radial-gradient(#ff0000 1px, transparent 1px); background-size: 50px 50px; opacity: 0.1; animation: bgRise 20s linear infinite; }
+        @keyframes bgRise { from { background-position: 0 0; } to { background-position: 0 -500px; } }
+        
+        .aw-badge { display: inline-block; color: var(--accent); font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 4px; padding: 0.5rem 1.5rem; border: 1px solid var(--accent); border-radius: 30px; box-shadow: 0 0 15px rgba(255,0,0,0.3); margin-bottom: 2rem; background: rgba(255,0,0,0.05); }
+        .aw-title { font-size: 4.5rem; line-height: 1.1; margin-bottom: 1rem; color: #fff; text-shadow: 0 0 30px rgba(255,0,0,0.5); }
+        .aw-sub { font-size: 1.8rem; font-style: italic; color: var(--chrome); margin-bottom: 2rem; }
+        .aw-desc { font-size: 1.1rem; max-width: 600px; margin-bottom: 3rem; color: #bbb; line-height: 1.8; }
+        .aw-img-wrap { position: relative; }
+        .aw-img { width: 100%; border-radius: 20px; filter: drop-shadow(0 0 30px rgba(255,0,0,0.3)); animation: floatRig 6s ease-in-out infinite; border: 1px solid rgba(255,0,0,0.2); }
+        @keyframes floatRig { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+        
+        /* Features */
+        .feat-card { text-align: left; padding: 3rem 2rem; }
+        .feat-icon { width: 60px; height: 60px; border-radius: 12px; background: rgba(0,102,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--primary); margin-bottom: 1.5rem; transition: all 0.3s; border: 1px solid rgba(0,102,255,0.2); }
+        .feat-title { font-size: 1.3rem; margin-bottom: 1rem; font-weight: 600; }
+        .feat-desc { color: var(--chrome); font-size: 0.95rem; }
+        .feat-card:hover .feat-icon { background: var(--primary); color: #fff; box-shadow: 0 0 20px rgba(0,102,255,0.5); }
+
+        /* Testimonials */
+        .testi-card { padding: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        .quote-icon { font-size: 3rem; color: var(--primary); opacity: 0.3; font-family: serif; line-height: 1; margin-bottom: -1rem; }
+        .testi-text { font-size: 1.1rem; font-style: italic; color: #ddd; flex-grow: 1; }
+        .stars { color: #FFD700; margin-bottom: 0.5rem; }
+        .testi-author { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: var(--primary); }
+        .testi-desig { font-size: 0.85rem; color: var(--chrome); }
+        
+        /* Store Locator */
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem; }
+        .c-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .c-icon { font-size: 1.5rem; color: var(--primary); margin-top: 3px; }
+        .c-text h4 { font-family: 'Inter', sans-serif; font-size: 1.1rem; margin-bottom: 0.2rem; }
+        .c-text p { color: var(--chrome); font-size: 0.95rem; }
+        .map-wrapper { width: 100%; height: 100%; min-height: 500px; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); filter: grayscale(80%) invert(90%) contrast(1.2); transition: filter 0.5s; }
+        .map-wrapper:hover { filter: grayscale(20%) invert(90%) contrast(1.2); }
+        .map-wrapper iframe { width: 100%; height: 100%; border: none; }
+        
+        .contact-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-whatsapp { background: #25D366; color: white; border-radius: 8px; padding: 1rem 2rem; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s; box-shadow: 0 0 15px rgba(37,211,102,0.3); }
+        .btn-whatsapp:hover { box-shadow: 0 0 30px rgba(37,211,102,0.7); transform: translateY(-3px); }
+        
+        /* Footer */
+        footer { background: #050505; border-top: 1px solid rgba(0,102,255,0.2); padding: 5rem 5% 2rem; position: relative; overflow: hidden; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 4rem; position: relative; z-index: 1; }
+        .f-col h3 { font-size: 1.2rem; margin-bottom: 1.5rem; color: #fff; }
+        .f-col p { color: var(--chrome); font-size: 0.9rem; margin-bottom: 1.5rem; max-width: 300px; }
+        .socials { display: flex; gap: 1rem; }
+        .soc-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--glass-bg); display: flex; align-items: center; justify-content: center; color: var(--white); transition: all 0.3s; border: 1px solid var(--glass-border); }
+        .soc-icon:hover { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 15px rgba(0,102,255,0.5); transform: translateY(-3px); }
+        .f-links li { margin-bottom: 0.8rem; }
+        .f-links a { color: var(--chrome); font-size: 0.9rem; transition: color 0.3s; }
+        .f-links a:hover { color: var(--primary); }
+        .f-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem; color: #666; font-size: 0.85rem; position: relative; z-index: 1; }
+        .footer-particles { position: absolute; inset: 0; background-image: radial-gradient(circle at center, rgba(0,102,255,0.1) 0, transparent 70%); z-index: 0; }
+
+        /* Animation Classes */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: opacity, transform; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; } .delay-200 { transition-delay: 200ms; } .delay-300 { transition-delay: 300ms; } .delay-400 { transition-delay: 400ms; } .delay-500 { transition-delay: 500ms; }
+
+        /* Responsive */
+        @media (max-width: 1200px) { 
+            .hero-title { font-size: 3.5rem; } 
+            .aw-title { font-size: 3.5rem; } 
+        }
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .giant-36 { top: 30%; font-size: 35vw; }
+            .stats-pills { flex-wrap: wrap; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; top: 0; right: -100%; width: 80%; height: 100vh; background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); flex-direction: column; justify-content: center; align-items: center; transition: right 0.4s ease; border-left: 1px solid rgba(0,102,255,0.2); gap: 2.5rem; }
+            .nav-link { font-size: 1.2rem; }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; z-index: 1000; font-size: 1.8rem; }
+            
+            section { padding: 4rem 5%; } 
+            
+            .hero-content { margin-top: -2rem; }
+            .hero-title { font-size: 2.5rem; min-height: auto; margin-bottom: 1.5rem; } 
+            .hero-sub { font-size: 1rem; margin-bottom: 2rem; }
+            .hero-btns { flex-direction: column; width: 100%; gap: 1rem; }
+            .btn { width: 100%; }
+            
+            .sec-title { font-size: 2rem; }
+            .sec-sub { font-size: 0.95rem; margin-bottom: 2.5rem; }
+            
+            .grid-4 { grid-template-columns: 1fr; gap: 1.5rem; }
+            .grid-3 { grid-template-columns: 1fr; gap: 1.5rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 2rem; }
+            
+            .giant-36 { font-size: 40vw; top: 15%; opacity: 0.08; }
+            .legacy-text { font-size: 1.1rem; padding: 0 10px; }
+            
+            .counter-val { font-size: 2.5rem; }
+            .glass-card { padding: 1.5rem; }
+            
+            .filters { gap: 0.5rem; }
+            .filter-btn { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            
+            .aw-title { font-size: 2.5rem; }
+            .aw-sub { font-size: 1.2rem; }
+            .aw-btns { flex-direction: column; width: 100%; gap: 1rem; }
+            
+            .contact-btns { flex-direction: column; width: 100%; }
+            .btn-whatsapp { width: 100%; justify-content: center; }
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+            .f-col p { margin: 0 auto 1.5rem auto; }
+            .socials { justify-content: center; }
+            
+            .cursor-circle, .cursor-dot { display: none !important; } /* Disable custom cursor on mobile */
+            body { cursor: auto; } a, button { cursor: pointer; }
+            
+            #alienware { margin: 2rem 0; }
+            .carousel-wrap { gap: 1rem; }
+            .client-card { width: 280px; padding: 1.5rem; }
+            .client-initial { font-size: 4rem; }
+            .client-name { font-size: 1rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2rem; }
+            .aw-title { font-size: 2rem; }
+            .sec-title { font-size: 1.8rem; }
+            .stats-pills { flex-direction: column; gap: 1rem; }
+            .stats-pills span:nth-child(even) { display: none; /* hide separators */ }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div id="scroll-progress"></div>
+    
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"></div>
+
+    <div id="loader">
+        <h1 class="orbitron"><span id="typewriter"></span><span class="type-cursor">_</span></h1>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo orbitron">GALAXY</a>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link">Home</a>
+            <a href="#legacy" class="nav-link">About</a>
+            <a href="#categories" class="nav-link">Products</a>
+            <a href="#alienware" class="nav-link">Gaming</a>
+            <a href="#clients" class="nav-link">Clients</a>
+            <a href="#store" class="nav-link">Store</a>
+            <a href="#store" class="btn btn-primary magnetic">GET QUOTE</a>
+        </div>
+        <button class="hamburger"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <canvas id="canvas-net"></canvas>
+        <div class="hero-content">
+            <span class="label">SINCE 1988 • KOLKATA • EASTERN INDIA</span>
+            <h1 class="hero-title orbitron" id="hero-headline"></h1>
+            <p class="hero-sub" id="hero-subheadline">Before the internet changed everything — we were already here. 36 years. 10,000+ customers. One unwavering promise.</p>
+            <div class="hero-btns" id="hero-buttons">
+                <a href="#categories" class="btn btn-primary magnetic">EXPLORE PRODUCTS</a>
+                <a href="#store" class="btn btn-outline-primary magnetic">BOOK CONSULTATION</a>
+            </div>
+        </div>
+        <i class="fas fa-chevron-down scroll-down"></i>
+    </section>
+
+    <!-- Legacy -->
+    <section id="legacy">
+        <h2 class="giant-36">36</h2>
+        <div class="reveal">
+            <h2 class="sec-title">Years of Building Eastern India’s Digital Backbone</h2>
+            <p class="legacy-text">Three generations of customers. Hundreds of institutions served. Thousands of problems solved. Galaxy Computech has been the trusted name in technology across Eastern India since before the internet became what it is today. We have not just survived change — we have led it.</p>
+            <div class="hr-chrome"></div>
+            <div class="stats-pills">
+                <span>Est. 1988</span> | <span>Kolkata, WB</span> | <span>Pvt Ltd</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counters -->
+    <section id="counters">
+        <div class="grid-4">
+            <div class="glass-card tilt-card reveal text-center" style="text-align: center;">
+                <i class="fas fa-users counter-icon"></i>
+                <h3 class="counter-val orbitron counter" data-target="10000">0+</h3>
+                <p class="counter-label">Customers Served</p>
+            </div>
+            <div class="glass-card tilt-card reveal delay-100 text-center" style="text-align: center;">
+                <i class="fas fa-box-open counter-icon"></i>
+                <h3 class="counter-val orbitron counter" data-target="50000">0+</h3>
+                <p class="counter-label">Products Sold</p>
+            </div>
+            <div class="glass-card tilt-card reveal delay-200 text-center" style="text-align: center;">
+                <i class="fas fa-calendar-alt counter-icon"></i>
+                <h3 class="counter-val orbitron counter" data-target="36">0</h3>
+                <p class="counter-label">Years of Excellence</p>
+            </div>
+            <div class="glass-card tilt-card reveal delay-300 text-center" style="text-align: center;">
+                <i class="fas fa-user-friends counter-icon"></i>
+                <h3 class="counter-val orbitron counter" data-target="250">0+</h3>
+                <p class="counter-label">Team Members</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients -->
+    <section id="clients">
+        <h2 class="sec-title reveal">Trusted By The Institutions That Power Eastern India</h2>
+        <p class="sec-sub reveal delay-100">Premier universities, government bodies, leading hospitals and Fortune 500 companies choose Galaxy Computech.</p>
+        
+        <div class="carousel-wrap reveal delay-200">
+            <div class="track">
+                <!-- Group 1 -->
+                <div class="glass-card client-card"><span class="client-initial">I</span><div class="client-name">IIT Kharagpur</div></div>
+                <div class="glass-card client-card"><span class="client-initial">J</span><div class="client-name">Jadavpur University</div></div>
+                <div class="glass-card client-card"><span class="client-initial">P</span><div class="client-name">Presidency University</div></div>
+                <div class="glass-card client-card"><span class="client-initial">A</span><div class="client-name">AIIMS Kolkata</div></div>
+                <div class="glass-card client-card"><span class="client-initial">S</span><div class="client-name">SSKM Hospital</div></div>
+                <!-- Duplicate for infinite -->
+                <div class="glass-card client-card"><span class="client-initial">I</span><div class="client-name">IIT Kharagpur</div></div>
+                <div class="glass-card client-card"><span class="client-initial">J</span><div class="client-name">Jadavpur University</div></div>
+                <div class="glass-card client-card"><span class="client-initial">P</span><div class="client-name">Presidency University</div></div>
+            </div>
+        </div>
+        <div class="carousel-wrap reveal delay-300">
+            <div class="track reverse">
+                <div class="glass-card client-card"><span class="client-initial">W</span><div class="client-name">West Bengal Government</div></div>
+                <div class="glass-card client-card"><span class="client-initial">K</span><div class="client-name">Kolkata Municipal Corp</div></div>
+                <div class="glass-card client-card"><span class="client-initial">C</span><div class="client-name">Coal India Limited</div></div>
+                <div class="glass-card client-card"><span class="client-initial">S</span><div class="client-name">SAIL</div></div>
+                <div class="glass-card client-card"><span class="client-initial">T</span><div class="client-name">Tata Steel</div></div>
+                <div class="glass-card client-card"><span class="client-initial">W</span><div class="client-name">West Bengal Government</div></div>
+                <div class="glass-card client-card"><span class="client-initial">K</span><div class="client-name">Kolkata Municipal Corp</div></div>
+                <div class="glass-card client-card"><span class="client-initial">C</span><div class="client-name">Coal India Limited</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories">
+        <h2 class="sec-title reveal">Every Technology Need. One Address.</h2>
+        <div class="grid-3 mt-5">
+            <div class="cat-card tilt-card reveal">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" class="cat-img" alt="Laptops" loading="lazy">
+                <div class="cat-content">
+                    <h3 class="cat-title">Laptops <i class="fas fa-arrow-right"></i></h3>
+                    <p class="cat-desc">Premium ultrabooks and business laptops.</p>
+                </div>
+            </div>
+            <div class="cat-card tilt-card reveal delay-100">
+                <img src="https://images.unsplash.com/photo-1593640408182-31c228b29b8f?w=600" class="cat-img" alt="Desktops" loading="lazy">
+                <div class="cat-content">
+                    <h3 class="cat-title">Desktops <i class="fas fa-arrow-right"></i></h3>
+                    <p class="cat-desc">Enterprise workstations and custom rigs.</p>
+                </div>
+            </div>
+            <div class="cat-card tilt-card reveal delay-200">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" class="cat-img" alt="Gaming" loading="lazy">
+                <div class="cat-content">
+                    <h3 class="cat-title">Gaming <i class="fas fa-arrow-right"></i></h3>
+                    <p class="cat-desc">High performance gaming systems.</p>
+                </div>
+            </div>
+            <div class="cat-card tilt-card reveal delay-100">
+                <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600" class="cat-img" alt="Printers" loading="lazy">
+                <div class="cat-content">
+                    <h3 class="cat-title">Printers <i class="fas fa-arrow-right"></i></h3>
+                    <p class="cat-desc">Office and commercial grade printers.</p>
+                </div>
+            </div>
+            <div class="cat-card tilt-card reveal delay-200">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600" class="cat-img" alt="Accessories" loading="lazy">
+                <div class="cat-content">
+                    <h3 class="cat-title">Accessories <i class="fas fa-arrow-right"></i></h3>
+                    <p class="cat-desc">Keyboards, mice, and peripherals.</p>
+                </div>
+            </div>
+            <div class="cat-card tilt-card reveal delay-300">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" class="cat-img" alt="Components" loading="lazy">
+                <div class="cat-content">
+                    <h3 class="cat-title">Components <i class="fas fa-arrow-right"></i></h3>
+                    <p class="cat-desc">RAM, SSDs, GPUs and motherboards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products">
+        <h2 class="sec-title reveal">Our Latest Collection</h2>
+        <div class="filters reveal delay-100">
+            <button class="filter-btn active magnetic" data-filter="all">All</button>
+            <button class="filter-btn magnetic" data-filter="Laptops">Laptops</button>
+            <button class="filter-btn magnetic" data-filter="Desktops">Desktops</button>
+            <button class="filter-btn magnetic" data-filter="Printers">Printers</button>
+            <button class="filter-btn magnetic" data-filter="Accessories">Accessories</button>
+            <button class="filter-btn magnetic" data-filter="Components">Components</button>
+        </div>
+        
+        <div class="grid-4" id="productGrid">
+            <!-- Items generated via JS for compactness but writing raw HTML here as requested -->
+            <div class="glass-card prod-card tilt-card" data-category="Laptops">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400" alt="Lenovo"><span class="badge">Lenovo</span></div>
+                <h4 class="prod-name">ThinkBook 15</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-microchip"></i> Core i7 13th Gen</div>
+                    <div class="spec-item"><i class="fas fa-memory"></i> 16GB DDR5</div>
+                    <div class="spec-item"><i class="fas fa-hdd"></i> 512GB SSD</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+            
+            <div class="glass-card prod-card tilt-card" data-category="Laptops">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400" alt="Dell"><span class="badge">Dell</span></div>
+                <h4 class="prod-name">Inspiron 14</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-microchip"></i> Ryzen 3 7320U</div>
+                    <div class="spec-item"><i class="fas fa-memory"></i> 8GB LPDDR5</div>
+                    <div class="spec-item"><i class="fas fa-hdd"></i> 512GB SSD</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+
+            <div class="glass-card prod-card tilt-card" data-category="Desktops">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1593640408182-31c228b29b8f?w=400" alt="Lenovo"><span class="badge">Lenovo</span></div>
+                <h4 class="prod-name">ThinkCentre M70</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-microchip"></i> Core i7 13th Gen</div>
+                    <div class="spec-item"><i class="fas fa-memory"></i> 8GB DDR5</div>
+                    <div class="spec-item"><i class="fas fa-hdd"></i> 512GB SSD</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+
+            <div class="glass-card prod-card tilt-card" data-category="Desktops">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=400" alt="Custom"><span class="badge">Gaming</span></div>
+                <h4 class="prod-name">Aero Rig X</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-microchip"></i> Core i7 14th Gen</div>
+                    <div class="spec-item"><i class="fas fa-memory"></i> 32GB DDR5</div>
+                    <div class="spec-item"><i class="fas fa-gamepad"></i> RTX 4060 8GB</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+
+            <div class="glass-card prod-card tilt-card" data-category="Printers">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=400" alt="Epson"><span class="badge">Epson</span></div>
+                <h4 class="prod-name">EcoTank L3250</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-wifi"></i> WiFi Ready</div>
+                    <div class="spec-item"><i class="fas fa-tachometer-alt"></i> 20ppm Speed</div>
+                    <div class="spec-item"><i class="fas fa-tint"></i> Ink Tank</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+
+            <div class="glass-card prod-card tilt-card" data-category="Accessories">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=400" alt="Mouse"><span class="badge">Logitech</span></div>
+                <h4 class="prod-name">G Pro Mouse</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-bullseye"></i> High Precision</div>
+                    <div class="spec-item"><i class="fas fa-lightbulb"></i> RGB Sync</div>
+                    <div class="spec-item"><i class="fas fa-wifi"></i> Wireless</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+            
+            <div class="glass-card prod-card tilt-card" data-category="Components">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400" alt="SSD"><span class="badge">Samsung</span></div>
+                <h4 class="prod-name">980 PRO NVMe</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-hdd"></i> 1TB Capacity</div>
+                    <div class="spec-item"><i class="fas fa-bolt"></i> PCIe 4.0</div>
+                    <div class="spec-item"><i class="fas fa-tachometer-alt"></i> 7000 MB/s</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+
+            <div class="glass-card prod-card tilt-card" data-category="Components">
+                <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400" alt="RAM"><span class="badge">Kingston</span></div>
+                <h4 class="prod-name">Fury Beast DDR5</h4>
+                <div class="specs">
+                    <div class="spec-item"><i class="fas fa-memory"></i> 16GB Single</div>
+                    <div class="spec-item"><i class="fas fa-bolt"></i> 5200 MT/s</div>
+                    <div class="spec-item"><i class="fas fa-microchip"></i> Intel XMP</div>
+                </div>
+                <button class="prod-btn magnetic">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alienware Section -->
+    <section id="alienware" data-cursor="var(--accent)">
+        <div class="aw-bg"></div>
+        <div class="aurora">
+            <div class="aw-orb orb-1"></div>
+            <div class="aw-orb orb-2"></div>
+            <div class="aw-orb orb-3"></div>
+        </div>
+        <div class="aw-particles"></div>
+        
+        <div class="grid-2 relative z-10">
+            <div class="reveal">
+                <div class="aw-badge">EXCLUSIVE • EASTERN INDIA ONLY</div>
+                <h2 class="aw-title orbitron">Eastern India’s Only<br>ALIENWARE EXPERIENCE CENTRE</h2>
+                <h3 class="aw-sub">Don’t Just Game. Dominate.</h3>
+                <p class="aw-desc">Step into Eastern India’s first and only dedicated Alienware showroom. Experience the pinnacle of gaming technology — machines engineered for those who refuse to settle for anything less than extraordinary performance.</p>
+                <div class="flex gap-4 aw-btns" style="display: flex; gap: 1.5rem;">
+                    <a href="#store" class="btn btn-accent magnetic">VISIT OUR SHOWROOM</a>
+                    <a href="#products" class="btn magnetic" style="border: 1px solid var(--accent); color: var(--accent);">EXPLORE GAMING PCs</a>
+                </div>
+            </div>
+            <div class="aw-img-wrap reveal delay-200">
+                <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=800" alt="Alienware RIG" class="aw-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands -->
+    <section id="brands" style="padding: 4rem 0; overflow:hidden;">
+        <div class="text-center mb-5" style="text-align: center; margin-bottom: 3rem;">
+            <h2 class="sec-title reveal">We Carry Only The Best</h2>
+            <p class="sec-sub reveal delay-100">Authorised partners of the world’s most trusted technology brands.</p>
+        </div>
+        <div class="carousel-wrap">
+            <div class="track" style="animation-duration: 25s;">
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">DELL</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">HP</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">LENOVO</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem; color: var(--accent);"><h3 class="orbitron">ALIENWARE</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">ASUS</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">EPSON</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">INTEL</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">AMD</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">SAMSUNG</h3></div>
+                <!-- Dupes -->
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">DELL</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">HP</h3></div>
+                <div class="glass-card" style="padding: 1.5rem 3rem;"><h3 class="orbitron">LENOVO</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="whyus">
+        <h2 class="sec-title reveal">Why Eastern India Chooses Galaxy Computech</h2>
+        <div class="grid-3 mt-5" style="margin-top: 4rem;">
+            <div class="glass-card feat-card tilt-card reveal">
+                <div class="feat-icon"><i class="fas fa-crown"></i></div>
+                <h3 class="feat-title orbitron">36 Years of Expertise</h3>
+                <p class="feat-desc">Three decades of technology evolution. We’ve seen it all and mastered it all.</p>
+            </div>
+            <div class="glass-card feat-card tilt-card reveal delay-100">
+                <div class="feat-icon"><i class="fas fa-tools"></i></div>
+                <h3 class="feat-title orbitron">Authorised Service Centre</h3>
+                <p class="feat-desc">Official service partner for all major brands. Your warranty stays intact.</p>
+            </div>
+            <div class="glass-card feat-card tilt-card reveal delay-200">
+                <div class="feat-icon"><i class="fas fa-credit-card"></i></div>
+                <h3 class="feat-title orbitron">EMI Available</h3>
+                <p class="feat-desc">Flexible payment options. Take home your dream machine today, pay at your pace.</p>
+            </div>
+            <div class="glass-card feat-card tilt-card reveal">
+                <div class="feat-icon"><i class="fas fa-building"></i></div>
+                <h3 class="feat-title orbitron">Corporate Procurement</h3>
+                <p class="feat-desc">End to end IT procurement solutions for institutions and enterprises of all sizes.</p>
+            </div>
+            <div class="glass-card feat-card tilt-card reveal delay-100">
+                <div class="feat-icon"><i class="fas fa-headset"></i></div>
+                <h3 class="feat-title orbitron">After Sales Support</h3>
+                <p class="feat-desc">Our relationship doesn’t end at the sale. We’re with you for the lifetime of your product.</p>
+            </div>
+            <div class="glass-card feat-card tilt-card reveal delay-200">
+                <div class="feat-icon"><i class="fas fa-truck"></i></div>
+                <h3 class="feat-title orbitron">Pan Eastern India Delivery</h3>
+                <p class="feat-desc">We serve customers across West Bengal, Odisha, Bihar, Assam and beyond.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" style="background: radial-gradient(circle at center, #0a1128 0%, var(--bg) 70%);">
+        <h2 class="sec-title reveal">What Our Clients Say</h2>
+        <div class="grid-3 mt-5" style="margin-top: 4rem;">
+            <div class="glass-card testi-card tilt-card reveal">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testi-text">"Galaxy Computech has been our preferred IT partner for over a decade. Their product quality, expertise and after-sales support is simply unmatched anywhere in Eastern India."</p>
+                <div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <h4 class="testi-author">Dr. Rajesh Sharma</h4>
+                    <p class="testi-desig">IT Director, Premier Kolkata University</p>
+                </div>
+            </div>
+            <div class="glass-card testi-card tilt-card reveal delay-100">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testi-text">"For all our corporate IT procurement needs, Galaxy Computech is our first and only call. Professional, reliable, and genuinely knowledgeable about enterprise requirements."</p>
+                <div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <h4 class="testi-author">Priya Mehta</h4>
+                    <p class="testi-desig">CTO, Leading Eastern India Corporation</p>
+                </div>
+            </div>
+            <div class="glass-card testi-card tilt-card reveal delay-200">
+                <i class="fas fa-quote-left quote-icon" style="color: var(--accent);"></i>
+                <p class="testi-text">"The Alienware showroom is a completely different experience. As a competitive gamer I travel specifically to Kolkata just to visit Galaxy. Nothing else comes close in this region."</p>
+                <div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <h4 class="testi-author" style="color: var(--accent);">Arjun Das</h4>
+                    <p class="testi-desig">Professional Esports Player</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Locator -->
+    <section id="store">
+        <div class="grid-2">
+            <div class="reveal">
+                <h2 class="sec-title" style="text-align: left;">Visit Us In Kolkata</h2>
+                <div class="contact-info">
+                    <div class="c-item">
+                        <i class="fas fa-map-marker-alt c-icon"></i>
+                        <div class="c-text">
+                            <h4>Headquarters & Showroom</h4>
+                            <p>8 Ganesh Chandra Avenue, 1st Floor<br>Kolkata 700013, West Bengal</p>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-phone-alt c-icon"></i>
+                        <div class="c-text">
+                            <h4>Call Us</h4>
+                            <p>+91 9831210815</p>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-envelope c-icon"></i>
+                        <div class="c-text">
+                            <h4>Email Support</h4>
+                            <p>gcplsupport@galaxycomputech.in</p>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-clock c-icon"></i>
+                        <div class="c-text">
+                            <h4>Business Hours</h4>
+                            <p>Monday to Saturday: 10:00 AM - 7:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-btns">
+                    <a href="https://wa.me/917003509799?text=Hello%20Galaxy%20Computech%2C%20I%20want%20to%20know%20more%20about%20your%20products." target="_blank" class="btn-whatsapp magnetic"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                    <a href="tel:+919831210815" class="btn btn-primary magnetic"><i class="fas fa-phone"></i> Call Now</a>
+                </div>
+            </div>
+            <div class="map-wrapper glass-card reveal delay-200" style="padding: 0;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.281896131498!2d88.3516315!3d22.5694208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277a0640fdec3%3A0x6bba8476f7c1d7!2sGanesh%20Chandra%20Ave%2C%20Kolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1684305802104!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-particles"></div>
+        <div class="footer-grid">
+            <div class="f-col">
+                <h3 class="orbitron logo mb-3">GALAXY COMPUTECH</h3>
+                <p>Eastern India’s Most Trusted Technology Partner Since 1988.</p>
+                <div class="socials">
+                    <a href="#" class="soc-icon magnetic"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="soc-icon magnetic"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="soc-icon magnetic"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="soc-icon magnetic"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="f-col">
+                <h3>Quick Links</h3>
+                <ul class="f-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#legacy">About Us</a></li>
+                    <li><a href="#products">All Products</a></li>
+                    <li><a href="#alienware">Gaming Centre</a></li>
+                    <li><a href="#store">Store Locator</a></li>
+                    <li><a href="#store">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h3>Products</h3>
+                <ul class="f-links">
+                    <li><a href="#products">Laptops</a></li>
+                    <li><a href="#products">Desktops</a></li>
+                    <li><a href="#products">Gaming PCs</a></li>
+                    <li><a href="#products">Printers</a></li>
+                    <li><a href="#products">Accessories</a></li>
+                    <li><a href="#products">Components</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h3>Visit Us</h3>
+                <p>8 Ganesh Chandra Ave, 1st Floor<br>Kolkata 700013</p>
+                <p>+91 9831210815<br>gcplsupport@galaxycomputech.in</p>
+            </div>
+        </div>
+        <div class="f-bottom">
+            <p>&copy; 2025 Galaxy Computech Pvt Ltd. All Rights Reserved | Developed by Jayora</p>
+        </div>
+    </footer>
+
+    <a href="#" id="backtotop" class="magnetic"><i class="fas fa-chevron-up"></i></a>
+
+    <!-- Scripts -->
+    <script>
+        // Loader
+        const loader = document.getElementById('loader');
+        const typeText = "GALAXY COMPUTECH";
+        const typeEl = document.getElementById('typewriter');
+        let typeIndex = 0;
+        
+        function typeWriter() {
+            if(typeIndex < typeText.length) {
+                typeEl.innerHTML += typeText.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 80);
+            } else {
+                document.querySelector('.type-cursor').classList.add('blink');
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                    startHeroAnimation();
+                }, 800);
+            }
+        }
+        window.addEventListener('load', () => setTimeout(typeWriter, 200));
+
+        // Hero Init Animation
+        function startHeroAnimation() {
+            const hHeadline = document.getElementById('hero-headline');
+            const targetText = "Eastern India’s Most Trusted Technology Partner";
+            let hIndex = 0;
+            function hType() {
+                if(hIndex < targetText.length) {
+                    hHeadline.innerHTML += targetText.charAt(hIndex);
+                    hIndex++;
+                    setTimeout(hType, 40);
+                } else {
+                    hHeadline.innerHTML += '<span class="type-cursor">_</span>';
+                    document.getElementById('hero-subheadline').style.opacity = '1';
+                    document.getElementById('hero-subheadline').style.transform = 'translateY(0)';
+                    document.getElementById('hero-buttons').style.opacity = '1';
+                    document.getElementById('hero-buttons').style.transform = 'translateY(0)';
+                }
+            }
+            setTimeout(hType, 500);
+        }
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorCircle = document.querySelector('.cursor-circle');
+        let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+        let circleX = mouseX, circleY = mouseY;
+        
+        if (window.innerWidth > 768) {
+            window.addEventListener('mousemove', e => {
+                mouseX = e.clientX; mouseY = e.clientY;
+                cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+            });
+            function renderCursor() {
+                circleX += (mouseX - circleX) * 0.15;
+                circleY += (mouseY - circleY) * 0.15;
+                cursorCircle.style.transform = `translate(${circleX}px, ${circleY}px)`;
+                requestAnimationFrame(renderCursor);
+            }
+            renderCursor();
+            
+            document.querySelectorAll('a, button, .magnetic, .glass-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorCircle.style.transform += ' scale(1.5)';
+                    const color = el.closest('#alienware') ? 'var(--accent)' : 'var(--primary)';
+                    cursorCircle.style.borderColor = color;
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorCircle.style.transform = cursorCircle.style.transform.replace(' scale(1.5)', '');
+                    const color = el.closest('#alienware') ? 'var(--accent)' : 'var(--primary)';
+                    cursorCircle.style.borderColor = color;
+                });
+            });
+
+            const awSec = document.getElementById('alienware');
+            awSec.addEventListener('mouseenter', () => {
+                cursorDot.style.background = 'var(--accent)';
+                cursorCircle.style.borderColor = 'var(--accent)';
+            });
+            awSec.addEventListener('mouseleave', () => {
+                cursorDot.style.background = 'var(--primary)';
+                cursorCircle.style.borderColor = 'var(--primary)';
+            });
+        }
+
+        // Scroll Progress & Nav Shrink
+        const scrollProgress = document.getElementById('scroll-progress');
+        const nav = document.querySelector('nav');
+        const btt = document.getElementById('backtotop');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPx = document.documentElement.scrollTop;
+            const winHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            scrollProgress.style.width = `${(scrollPx / winHeight) * 100}%`;
+            
+            if(scrollPx > 100) nav.classList.add('shrink');
+            else nav.classList.remove('shrink');
+            
+            if(scrollPx > 500) btt.classList.add('visible');
+            else btt.classList.remove('visible');
+            
+            // Hero Parallax
+            const heroBg = document.querySelector('.hero-bg');
+            if(scrollPx < window.innerHeight) {
+                heroBg.style.transform = `translateY(${scrollPx * 0.4}px)`;
+            }
+        });
+
+        // Magnetic Buttons
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.magnetic').forEach(btn => {
+                btn.addEventListener('mousemove', e => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = (e.clientX - rect.left - rect.width / 2) * 0.3;
+                    const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
+                    btn.style.transform = `translate(${x}px, ${y}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0px, 0px)`;
+                });
+            });
+
+            // 3D Tilt Effect
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const cX = rect.width / 2;
+                    const cY = rect.height / 2;
+                    const rX = ((y - cY) / cY) * -10;
+                    const rY = ((x - cX) / cX) * 10;
+                    card.style.transform = `perspective(1000px) rotateX(${rX}deg) rotateY(${rY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+        }
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Animated Counters
+        const countObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.getAttribute('data-target');
+                    let count = 0;
+                    const inc = target / 60; // 60 frames
+                    function updateCount() {
+                        count += inc;
+                        if(count < target) {
+                            el.innerText = Math.ceil(count) + (target > 100 ? '+' : '');
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            el.innerText = target.toLocaleString() + (target > 100 ? '+' : '');
+                        }
+                    }
+                    updateCount();
+                    obs.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(el => countObserver.observe(el));
+
+        // Product Filters
+        const filters = document.querySelectorAll('.filter-btn');
+        const prods = document.querySelectorAll('.prod-card');
+        filters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filters.forEach(f => f.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                
+                prods.forEach(p => {
+                    p.style.opacity = '0';
+                    p.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        if(filter === 'all' || p.getAttribute('data-category') === filter) {
+                            p.style.display = 'flex';
+                            setTimeout(() => {
+                                p.style.opacity = '1';
+                                p.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            p.style.display = 'none';
+                        }
+                    }, 400);
+                });
+            });
+        });
+
+        // Particle Network (Hero)
+        const canvas = document.getElementById('canvas-net');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let numParticles = window.innerWidth > 768 ? 100 : 40;
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 1;
+                this.vy = (Math.random() - 0.5) * 1;
+                this.radius = Math.random() * 1.5 + 0.5;
+            }
+            update() {
+                if(this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+                if(this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+                
+                let dx = mouseX - this.x;
+                let dy = mouseY - this.y;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                if(dist < 150) {
+                    this.x -= dx * 0.05;
+                    this.y -= dy * 0.05;
+                }
+                this.x += this.vx; this.y += this.vy;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#0066FF';
+                ctx.fill();
+            }
+        }
+        
+        for(let i=0; i<numParticles; i++) particles.push(new Particle());
+        
+        let reqAnim;
+        function animateParticles() {
+            if (document.hidden) {
+                reqAnim = requestAnimationFrame(animateParticles);
+                return; // Pause if tab not visible
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for(let i=0; i<particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for(let j=i+1; j<particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 102, 255, ${1 - dist/150})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            reqAnim = requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+        
+        document.addEventListener('visibilitychange', () => {
+            if(document.hidden) cancelAnimationFrame(reqAnim);
+            else animateParticles();
+        });
+
+        // Mobile Menu
+        const humb = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        humb.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = humb.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        document.querySelectorAll('.nav-link, .btn').forEach(l => {
+            l.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = humb.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
